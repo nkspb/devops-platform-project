@@ -7,4 +7,4 @@ ssh_pubkey_authentication: "yes"
 ssh_dropin_file: "/etc/ssh/sshd_config.d/01-ssh-hardening.conf"
 unattended_upgrades_enabled: true
 unattended_upgrades_automatic_reboot: false
-utattended upgrades_remove_unused_dependencies: true
+unattended_upgrades_remove_unused_dependencies: true

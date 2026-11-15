@@ -51,13 +51,14 @@
 
 - name: Configure security-only policy and reboot behavior
   ansible.builtin.template:
-    src: temapltes/99-unattended-upgrades-local
+    src: templates/99-unattended-upgrades-local.j2
+    dest: /etc/apt/apt.conf.d/99-unattended-upgrades-local
     owner: root
     group: root
     mode: '0644'
 
 - name: Ensure unattended-upgrades is started and enabled
-  ansible.builtin.systemd:
+  ansible.builtin.systemd_service:
     name: unattended-upgrades
     state: started
     enabled: true

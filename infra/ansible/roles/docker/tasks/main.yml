@@ -32,7 +32,7 @@
     state: present
 
 - name: Ensure docker service is enabled and started
-  ansible.builtin.service:
+  ansible.builtin.systemd_service:
     name: docker
     state: started
     enabled: true
