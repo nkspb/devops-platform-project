@@ -37,8 +37,9 @@
     state: started
     enabled: true
 
-- name: Add ubuntu user to docker group
+- name: Add users to docker group
   ansible.builtin.user:
-    name: nkom
+    name: "{{ item }}"
     groups: docker
     append: true
+  loop: "{{ docker_users }}"
